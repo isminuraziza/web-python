@@ -1,0 +1,32 @@
+services:
+  web:
+    build: .
+    container_name: praktikum-web
+    ports:
+      - "3000:5000"
+    environment:
+      DATABASE_URL: postgresql+psycopg2://praktikum:praktikum123@db:5432/praktikum_db
+      SECRET_KEY: ganti-dengan-secret-key-anda
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+  db:
+    image: postgres:16-alpine
+    container_name: praktikum-db
+    environment:
+      POSTGRES_USER: praktikum
+      POSTGRES_PASSWORD: praktikum123
+      POSTGRES_DB: praktikum_db
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U praktikum -d praktikum_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+volumes:
+  db_data:

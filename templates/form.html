@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}{{ judul }}{% endblock %}
+{% block content %}
+<h1>{{ judul }}</h1>
+<form method="post" class="card">
+  <label>NIM
+    <input type="text" name="nim" value="{{ mhs.nim or '' }}" required>
+  </label>
+  <label>Nama
+    <input type="text" name="nama" value="{{ mhs.nama or '' }}" required>
+  </label>
+  <label>Jurusan
+    <input type="text" name="jurusan" value="{{ mhs.jurusan or '' }}" required>
+  </label>
+  <div class="actions">
+    <button type="submit" class="btn primary">Simpan</button>
+    <a href="{{ url_for('index') }}" class="btn">Batal</a>
+  </div>
+</form>
+{% endblock %}
